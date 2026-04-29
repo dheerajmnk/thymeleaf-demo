@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Catalog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .book {
+            border: 1px solid #ccc;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .unavailable {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Book Catalog</h1>
+
+<div th:each="book : ${books}">
+
+    <h2 th:text="${book.title}">Book Title</h2>
+    <p>
+        by <span th:text="${book.author}">Author</span>
+    </p>
+    <p class="available" th:if="${book.available}">Available</p>
+    <p class="unavailable" th:unless="${book.available}">Out of Stock</p>
+
+</div>
+
+</body>
+</html>
